@@ -1,4 +1,4 @@
-name: APK
+name: Fanaee
 on: [push, workflow_dispatch]
 jobs:
   build:
@@ -9,6 +9,6 @@ jobs:
         with: {distribution: temurin, java-version: 17}
       - uses: gradle/actions/setup-gradle@v4
         with: {gradle-version: '8.7'}
-      - run: unzip -o scheduler.zip -d p && cd p && gradle assembleDebug
+      - run: unzip -o Fanaee.zip -d p && cd p && gradle assembleDebug && cp app/build/outputs/apk/debug/app-debug.apk ../Fanaee.apk
       - uses: actions/upload-artifact@v4
-        with: {name: apk, path: p/app/build/outputs/apk/debug/*.apk}
+        with: {name: Fanaee, path: Fanaee.apk}
