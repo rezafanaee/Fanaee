@@ -9,6 +9,10 @@ jobs:
         with: {distribution: temurin, java-version: 17}
       - uses: gradle/actions/setup-gradle@v4
         with: {gradle-version: '8.7'}
-      - run: unzip -o Fanaee.zip -d p && cd p && gradle assembleDebug && cp app/build/outputs/apk/debug/app-debug.apk ../Fanaee.apk
+      - name: key
+        env: {KEY: '${{ secrets.KEY }}'}
+        run: test -n "$KEY" && echo "$KEY" | base64 -d > "$RUNNER_TEMP/key.p12"
+      - name: build
+        run: unzip -o Fanaee.zip -d p && cd p && KEY_FILE="$RUNNER_TEMP/key.p12" gradle assembleDebug && cp app/build/outputs/apk/debug/app-debug.apk ../Fanaee.apk
       - uses: actions/upload-artifact@v4
         with: {name: Fanaee, path: Fanaee.apk}
